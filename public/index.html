@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Internship Finder</title>
+
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🎓 AI Internship Finder</h1>
+        <p>Find the Best Internship with AI Recommendations</p>
+    </header>
+
+    <!-- Search & Filters -->
+    <section class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Company or Role..."
+        >
+
+        <select id="locationFilter">
+            <option value="All">All Locations</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Mumbai</option>
+            <option>Remote</option>
+        </select>
+
+        <select id="stipendFilter">
+            <option value="0">All Stipends</option>
+            <option value="10000">₹10,000+</option>
+            <option value="20000">₹20,000+</option>
+            <option value="30000">₹30,000+</option>
+            <option value="40000">₹40,000+</option>
+        </select>
+
+        <button onclick="filterInternships()">
+            Search
+        </button>
+
+    </section>
+
+    <!-- Internship Cards -->
+    <section id="internshipList" class="cards">
+
+    </section>
+
+    <!-- AI Career Advisor -->
+    <section class="ai-section">
+
+        <h2>🤖 AI Career Advisor</h2>
+
+        <p>
+            Enter your skills below to get tailored recommendations for top internship roles, hiring companies, high-value frameworks & technologies to learn next, and an actionable roadmap.
+        </p>
+
+        <!-- Quick-select Skill Chips -->
+        <div class="skill-chips-container">
+            <span class="chips-title">💡 Quick add skills:</span>
+            <div class="skill-chips">
+                <button type="button" class="skill-chip" onclick="addSkill('JavaScript')">+ JavaScript</button>
+                <button type="button" class="skill-chip" onclick="addSkill('Python')">+ Python</button>
+                <button type="button" class="skill-chip" onclick="addSkill('React')">+ React</button>
+                <button type="button" class="skill-chip" onclick="addSkill('Node.js')">+ Node.js</button>
+                <button type="button" class="skill-chip" onclick="addSkill('Java')">+ Java</button>
+                <button type="button" class="skill-chip" onclick="addSkill('C++')">+ C++</button>
+                <button type="button" class="skill-chip" onclick="addSkill('SQL')">+ SQL</button>
+                <button type="button" class="skill-chip" onclick="addSkill('Machine Learning')">+ Machine Learning</button>
+                <button type="button" class="skill-chip" onclick="addSkill('AWS')">+ AWS</button>
+                <button type="button" class="skill-chip" onclick="addSkill('HTML/CSS')">+ HTML/CSS</button>
+            </div>
+        </div>
+
+        <textarea
+            id="skillsInput"
+            rows="5"
+            placeholder="Example: HTML, CSS, JavaScript, React, Node.js">
+        </textarea>
+
+        <div class="ai-btn-group">
+            <button id="aiButton" onclick="getAIRecommendation()">
+                🚀 Get AI Recommendation
+            </button>
+            <button id="clearButton" type="button" onclick="clearSkills()">
+                🧹 Clear
+            </button>
+        </div>
+
+        <div id="aiResultContainer" style="display: none;">
+            <div class="ai-result-header">
+                <h3>📋 Personalized Career Advice</h3>
+                <button id="copyBtn" onclick="copyRecommendation()">📋 Copy Advice</button>
+            </div>
+            <div id="aiResult"></div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            ©  AI Internship Finder | Empowering Student Careers
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
